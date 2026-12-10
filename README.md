@@ -2,7 +2,7 @@
 
 Repo: https://github.com/ngprobo/ai-skill · local: `~/Downloads/quick-plugins` · v0.3 · updated 2026-12-10
 
-**34 own skills in 11 plugins + 3 third-party skills.** Each plugin folder has `.quick-plugin/plugin.json` and `skills/<skill>/SKILL.md` (+ `scripts/`, `references/`, `formats/`), layout after [cursor/plugins](https://github.com/cursor/plugins).
+**35 own skills in 11 plugins + 3 third-party skills.** Each plugin folder has `.quick-plugin/plugin.json` and `skills/<skill>/SKILL.md` (+ `scripts/`, `references/`, `formats/`), layout after [cursor/plugins](https://github.com/cursor/plugins).
 Full descriptions: **[CATALOG.md](CATALOG.md)** (what · when · say · output per skill).
 
 > ⚠️ Keep this repo **PRIVATE**: skills contain internal CPI process, CGK site codes, a Procore company ID and aliases.
@@ -51,6 +51,7 @@ backlog-md ◀────────┤ big work → tasks with spec → plan 
 | presentation-kit | **explainer-video-html-tts** | Narrated 1080p explainer the HTML way: manuscript → local TTS (Kokoro) → seekable HTML scenes → MP4 (from eisbaw/mped-skills). | Longer narrated concept videos. | "buat explainer video", "video animasi konsep" |
 | presentation-kit | **explainer-video-hyperframes** | ~60 s motion/illustrated explainer (16:9 or 9:16) with Kokoro narration, word captions, BGM/SFX, rendered in HyperFrames (from philipkang-io). | Short reels/shorts or architecture-flow explainers. | "motion explainer", "explainer 60 detik" |
 | presentation-kit | **recorded-demo-video** | Recorded demo with PresentationKit: plan → script → slides → record → final, own voice or AI voice. | Launch reviews, feature demos, narrated walkthroughs. | "buat recorded demo", "demo video" |
+| career-stack | **work-contribution-drafting** 🆕 | Draft A to Z Work Contributions from your own evidence (email, meetings, Slack, Procore, Kingpin, CPI-Kiro), framed at your level, per 'What Good Looks Like' v2.0.0. | Before talent review / promotion; self-review. | "draft work contribution", "A to Z contribution" |
 | career-stack | **development-tracker-update** | Development plan & progress tracker from evidence (email, meetings, Slack, Procore, MCM) + 1:1 summary for the manager. | Before 1:1 with Ade; weekly development progress. | "update development tracker", "siapkan 1:1" |
 | prototype-kit | **design-voice-html-prototype** | Pick a design voice, build a single-file interactive HTML prototype (mobile-first + web). | New business/app ideas, iterations v2, v3 … | "buat prototipe html interaktif" |
 | prototype-kit | **feature-map** | FEATURE_MAP.md that tells agents where each screen, function and state lives. | Before editing a large prototype or handing it to Kiro/Claude Code. | "buat feature map" |
@@ -90,6 +91,6 @@ cd ~/Downloads/quick-plugins
 git init && git branch -M main            # first time only
 git remote add origin https://github.com/ngprobo/ai-skill.git   # or: git remote set-url origin …
 git add .
-git commit -m "ai-skill v0.3: 34 skills in 11 plugins + catalog"
+git commit -m "ai-skill v0.4: 35 skills in 11 plugins + catalog"
 git push -u origin main
 ```

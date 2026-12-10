@@ -1,6 +1,6 @@
 # Skill catalog — what each skill does and when to use it
 
-Updated 2026-12-10 · 34 own skills in 11 plugins. Ask Quick with the trigger phrase, or start with `probo-mode …` and let it route.
+Updated 2026-12-10 · 35 own skills in 11 plugins. Ask Quick with the trigger phrase, or start with `probo-mode …` and let it route.
 
 
 ## probo-stack
@@ -208,6 +208,13 @@ _Explainers, explainer videos and recorded demos_
 
 ## career-stack
 _Development plan evidence and 1:1 prep_
+
+### work-contribution-drafting
+- **What:** Drafts A to Z Work Contributions (EN) from your own work evidence — one project per contribution, verbs matched to evidence, numbers only from artifacts, ≤200 words (aim ~180), LPs as tags, work samples with online links, safe to publish. Based on the official steering file v2.0.0 (bundled in references/).
+- **When to use:** Self-review, talent review, promotion prep, 'what were my biggest contributions this year'.
+- **Say:** "draft work contribution", "buat work contribution", "A to Z contribution", "self-review"
+- **Output:** Contribution i of N (name, dates, description, LPs, collaborators, work samples) + notes; paste into A to Z manually
+- **Path:** `career-stack/skills/work-contribution-drafting/SKILL.md`
 
 ### development-tracker-update
 - **What:** Development plan & progress tracker from evidence (email, meetings, Slack, Procore, MCM) + 1:1 summary for the manager.
