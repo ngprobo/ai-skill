@@ -1,0 +1,517 @@
+{
+ "schema_version": "1.0",
+ "page": 1,
+ "sheet": {
+  "drawing_number": "CGK062-SD-M-1008",
+  "title": "OVERALL - FIRE HYDRANT (FH) SYSTEM SCHEMATICS",
+  "revision": "",
+  "drawing_type": "pid",
+  "issue_status": "as-built",
+  "rotation": 0,
+  "legend_notes": [
+   "Scope of this test extraction: fire hydrant water tank + pump room + main ring header only; individual hydrant pillar branches summarised",
+   "DICL = ductile iron cement lined; HDGS = hot dip galvanised steel; U/G = underground"
+  ]
+ },
+ "equipment": [
+  {
+   "id": "TK-FH-P1",
+   "tag": "TK-FH-P1",
+   "kind": "tank",
+   "name": "Fire hydrant water tank Phase 1 (14x7x4m, eff. 313 m3, HDG pressed steel)",
+   "bbox": [
+    0.39,
+    0.22,
+    0.45,
+    0.33
+   ]
+  },
+  {
+   "id": "TK-FH-P2",
+   "tag": "TK-FH-P2",
+   "kind": "tank",
+   "name": "Fire hydrant water tank Phase 2 (future, 313 m3)",
+   "status": "future",
+   "bbox": [
+    0.32,
+    0.22,
+    0.38,
+    0.33
+   ]
+  },
+  {
+   "id": "FHPR-1-01",
+   "tag": "FHPR-1-01",
+   "kind": "centrifugal_pump",
+   "name": "Diesel engine driven split casing pump (DUTY) 700 kPa 80 L/s 104 kW",
+   "attributes": {
+    "driver": "diesel",
+    "brand": "Pentair Aurora 6-481-18B"
+   },
+   "bbox": [
+    0.51,
+    0.22,
+    0.54,
+    0.25
+   ]
+  },
+  {
+   "id": "FHPR-1-02",
+   "tag": "FHPR-1-02",
+   "kind": "centrifugal_pump",
+   "name": "Diesel engine driven split casing pump (STANDBY) 700 kPa 80 L/s 104 kW",
+   "attributes": {
+    "driver": "diesel",
+    "brand": "Pentair Aurora 6-481-18B"
+   },
+   "bbox": [
+    0.51,
+    0.29,
+    0.54,
+    0.32
+   ]
+  },
+  {
+   "id": "FHJPR-1-01",
+   "tag": "FHJPR-1-01",
+   "kind": "centrifugal_pump",
+   "name": "Jockey pump, electric vertical multistage 800 kPa 2 L/s 3 kW",
+   "attributes": {
+    "driver": "electric",
+    "brand": "Pentair Aurora PVM 10-9"
+   },
+   "bbox": [
+    0.51,
+    0.26,
+    0.54,
+    0.28
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "V1",
+   "kind": "butterfly_valve",
+   "size": "250",
+   "bbox": [
+    0.48,
+    0.22,
+    0.49,
+    0.23
+   ]
+  },
+  {
+   "id": "V2",
+   "kind": "check_valve",
+   "size": "200",
+   "bbox": [
+    0.55,
+    0.22,
+    0.56,
+    0.23
+   ]
+  },
+  {
+   "id": "V3",
+   "kind": "butterfly_valve",
+   "size": "200",
+   "bbox": [
+    0.56,
+    0.22,
+    0.57,
+    0.23
+   ]
+  },
+  {
+   "id": "V4",
+   "kind": "butterfly_valve",
+   "size": "50",
+   "bbox": [
+    0.48,
+    0.26,
+    0.49,
+    0.27
+   ]
+  },
+  {
+   "id": "V5",
+   "kind": "check_valve",
+   "size": "50",
+   "bbox": [
+    0.55,
+    0.26,
+    0.56,
+    0.27
+   ]
+  },
+  {
+   "id": "V6",
+   "kind": "butterfly_valve",
+   "size": "50",
+   "bbox": [
+    0.56,
+    0.26,
+    0.57,
+    0.27
+   ]
+  },
+  {
+   "id": "V7",
+   "kind": "butterfly_valve",
+   "size": "250",
+   "bbox": [
+    0.48,
+    0.29,
+    0.49,
+    0.3
+   ]
+  },
+  {
+   "id": "V8",
+   "kind": "check_valve",
+   "size": "200",
+   "bbox": [
+    0.55,
+    0.29,
+    0.56,
+    0.3
+   ]
+  },
+  {
+   "id": "V9",
+   "kind": "butterfly_valve",
+   "size": "200",
+   "bbox": [
+    0.56,
+    0.29,
+    0.57,
+    0.3
+   ]
+  },
+  {
+   "id": "PRV1",
+   "kind": "relief_valve",
+   "bbox": [
+    0.53,
+    0.21,
+    0.54,
+    0.22
+   ],
+   "notes": "PRV on pump discharge"
+  },
+  {
+   "id": "PRV2",
+   "kind": "relief_valve",
+   "bbox": [
+    0.53,
+    0.28,
+    0.54,
+    0.29
+   ],
+   "notes": "PRV on pump discharge"
+  },
+  {
+   "id": "V10",
+   "kind": "gate_valve",
+   "normal_position": "closed",
+   "size": "150",
+   "notes": "test line, gate valve normally closed",
+   "bbox": [
+    0.48,
+    0.2,
+    0.49,
+    0.21
+   ]
+  },
+  {
+   "id": "V11",
+   "kind": "butterfly_valve",
+   "size": "250",
+   "bbox": [
+    0.57,
+    0.23,
+    0.58,
+    0.24
+   ]
+  },
+  {
+   "id": "V12",
+   "kind": "butterfly_valve",
+   "size": "250",
+   "bbox": [
+    0.57,
+    0.3,
+    0.58,
+    0.31
+   ]
+  }
+ ],
+ "instruments": [
+  {
+   "id": "FM-1",
+   "function": "FM",
+   "location": "field",
+   "measures": {
+    "line": "L_TEST"
+   },
+   "bbox": [
+    0.52,
+    0.2,
+    0.53,
+    0.21
+   ]
+  },
+  {
+   "id": "PS-1",
+   "function": "PS",
+   "location": "field",
+   "measures": {
+    "item": "FHPR-1-01"
+   },
+   "bbox": [
+    0.55,
+    0.21,
+    0.56,
+    0.22
+   ]
+  },
+  {
+   "id": "PS-2",
+   "function": "PS",
+   "location": "field",
+   "measures": {
+    "item": "FHJPR-1-01"
+   },
+   "bbox": [
+    0.55,
+    0.25,
+    0.56,
+    0.26
+   ]
+  },
+  {
+   "id": "PS-3",
+   "function": "PS",
+   "location": "field",
+   "measures": {
+    "item": "FHPR-1-02"
+   },
+   "bbox": [
+    0.55,
+    0.28,
+    0.56,
+    0.29
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "L_IN",
+   "line_number": "\u00d8150 U/G DICL",
+   "size": "150",
+   "service": "industrial water make-up",
+   "from": "B_IN",
+   "to": "TK-FH-P1",
+   "flow_direction": "shown"
+  },
+  {
+   "id": "L_SUC",
+   "line_number": "\u00d8300 suction header",
+   "size": "300",
+   "from": "TK-FH-P1",
+   "to": "HDR_SUC",
+   "flow_direction": "inferred"
+  },
+  {
+   "id": "L_P1",
+   "size": "250",
+   "from": {
+    "line": "L_SUC"
+   },
+   "to": "FHPR-1-01",
+   "path": [
+    "V1"
+   ]
+  },
+  {
+   "id": "L_P1D",
+   "size": "200",
+   "from": "FHPR-1-01",
+   "to": "HDR_DIS",
+   "path": [
+    "V2",
+    "PRV1",
+    "V3"
+   ]
+  },
+  {
+   "id": "L_J",
+   "size": "50",
+   "from": {
+    "line": "L_SUC"
+   },
+   "to": "FHJPR-1-01",
+   "path": [
+    "V4"
+   ]
+  },
+  {
+   "id": "L_JD",
+   "size": "50",
+   "from": "FHJPR-1-01",
+   "to": "HDR_DIS",
+   "path": [
+    "V5",
+    "V6"
+   ]
+  },
+  {
+   "id": "L_P2",
+   "size": "250",
+   "from": {
+    "line": "L_SUC"
+   },
+   "to": "FHPR-1-02",
+   "path": [
+    "V7"
+   ]
+  },
+  {
+   "id": "L_P2D",
+   "size": "200",
+   "from": "FHPR-1-02",
+   "to": "HDR_DIS",
+   "path": [
+    "V8",
+    "PRV2",
+    "V9"
+   ]
+  },
+  {
+   "id": "L_TEST",
+   "size": "150",
+   "service": "pump test / flow meter return",
+   "from": {
+    "line": "L_P1D"
+   },
+   "to": "TK-FH-P1",
+   "path": [
+    "FM-1",
+    "V10"
+   ],
+   "flow_direction": "inferred"
+  },
+  {
+   "id": "L_RING",
+   "line_number": "\u00d8250 HYD U/G DICL",
+   "size": "250",
+   "service": "fire hydrant ring main",
+   "from": {
+    "line": "L_P1D"
+   },
+   "to": "B_RING",
+   "path": [
+    "V11",
+    "V12"
+   ],
+   "flow_direction": "inferred"
+  }
+ ],
+ "signals": [
+  {
+   "from": "PS-1",
+   "to": "FHPR-1-01",
+   "type": "electrical",
+   "purpose": "control"
+  },
+  {
+   "from": "PS-2",
+   "to": "FHJPR-1-01",
+   "type": "electrical",
+   "purpose": "control"
+  },
+  {
+   "from": "PS-3",
+   "to": "FHPR-1-02",
+   "type": "electrical",
+   "purpose": "control"
+  }
+ ],
+ "off_page_connectors": [
+  {
+   "id": "OPC_FUEL",
+   "direction": "in",
+   "name": "FUEL TANK DETAIL REFER TO CGK061-SD-M-1030",
+   "other_drawing": "CGK061-SD-M-1030",
+   "bbox": [
+    0.55,
+    0.34,
+    0.58,
+    0.36
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "B_IN",
+   "name": "FROM INCOMING INDUSTRIAL WATER (tenant meter chamber)",
+   "direction": "source",
+   "bbox": [
+    0.15,
+    0.33,
+    0.2,
+    0.36
+   ]
+  },
+  {
+   "id": "B_RING",
+   "name": "\u00d8250 HYD U/G ring main to ~25 hydrant pillars (H), Siamese connection (S) and future 8-POD provisions",
+   "direction": "sink",
+   "bbox": [
+    0.08,
+    0.38,
+    0.8,
+    0.62
+   ]
+  },
+  {
+   "id": "HDR_SUC",
+   "name": "Pump suction header \u00d8300",
+   "direction": "sink",
+   "bbox": [
+    0.49,
+    0.21,
+    0.5,
+    0.33
+   ]
+  },
+  {
+   "id": "HDR_DIS",
+   "name": "Pump discharge header \u00d8250 to aboveground HDGS 'B' pipe",
+   "direction": "sink",
+   "bbox": [
+    0.57,
+    0.21,
+    0.58,
+    0.33
+   ]
+  }
+ ],
+ "unreadable": [
+  "Individual hydrant pillar branches (H) and their valves on the \u00d8250 ring main were not extracted in this test (region bbox 0.08,0.38,0.80,0.62)"
+ ],
+ "tiles_reviewed": [
+  "r1c1",
+  "r1c2",
+  "r1c3",
+  "r1c4",
+  "r2c1",
+  "r2c2",
+  "r2c3",
+  "r2c4",
+  "r3c1",
+  "r3c2",
+  "r3c3",
+  "r3c4"
+ ]
+}

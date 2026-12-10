@@ -1,0 +1,12 @@
+{
+  "name": "cpi-delivery-kit",
+  "version": "0.3.0",
+  "author": "Probo Nogoya",
+  "description": "Project delivery: assurance scorecard, MoM, schedule timeline, vendor offer comparison",
+  "skills": [
+    "delivery-assurance-scorecard",
+    "minutes-of-meeting-writer",
+    "schedule-visual-timeline",
+    "cpi-vendor-offer-comparison"
+  ]
+}

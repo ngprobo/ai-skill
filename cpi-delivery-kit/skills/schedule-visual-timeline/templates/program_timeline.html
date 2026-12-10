@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Hydrant program – SHLP02 & HVSS milestone timeline</title>
+<script src="/vendor/highcharts/highcharts.js"></script>
+<script src="/vendor/highcharts/modules/xrange.js"></script>
+<script src="/vendor/highcharts/modules/accessibility.js"></script>
+<style>
+  body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); margin: 0; padding: 20px 24px 28px; }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; line-height: 1.35; }
+  .sub { color: var(--color-text-secondary); font-size: 13px; margin: 0 0 14px; line-height: 1.5; }
+  .panel { background: var(--color-bg-secondary); border: 1px solid var(--color-border-light); border-radius: var(--radius-md); padding: 12px 12px 6px; }
+  #chart { height: 640px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 28px; margin: 14px 4px 4px; }
+  .cols > div { min-width: 0; }
+  .cols h2 { font-size: 13px; font-weight: 600; margin: 0 0 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  td { padding: 4px 6px; border-bottom: 1px solid var(--color-border-light); color: var(--color-text); }
+  td.d { font-family: var(--font-mono); text-align: right; white-space: nowrap; color: var(--color-text-secondary); }
+  td.c { color: var(--color-error); font-weight: 600; }
+  .notes { color: var(--color-text-secondary); font-size: 12px; margin: 12px 4px 0; line-height: 1.55; padding-left: 18px; }
+  .src { color: var(--color-text-muted); font-size: 11px; margin: 8px 4px 0; }
+</style>
+</head>
+<body>
+<h1>SHLP02 finishes construction on 28 Feb 2027, four days before HVSS breaks ground — the two sites hand over in sequence, not in parallel</h1>
+<p class="sub">High-level phases from both vendor schedules. Amber bars show when two zones of the same site are under construction together. ◆ = key milestone; red ◆ sets the completion date.</p>
+
+<div class="panel">
+  <div id="chart"></div>
+  <div class="cols">
+    <div>
+      <h2>SHLP02 – PT Indokomas</h2>
+      <table id="t1"></table>
+    </div>
+    <div>
+      <h2>HVSS – vendor MS Project</h2>
+      <table id="t2"></table>
+    </div>
+  </div>
+  <ul class="notes">
+    <li>SHLP02: Area 4 excavation waits for the Area 3 hydrotest, so the zones overlap only 12 Dec – 15 Jan and Area 4 drives Mechanical Completion (19 Feb).</li>
+    <li>HVSS: four areas are staggered; 2 areas are normally active, 3 at the peak (14 Apr – 4 May). South Area drives Construction Completed (9 Jul); HDPE batch 2 arrives 29 May, after South has started.</li>
+    <li>Between the sites: HVSS engineering and procurement (11 Jan – 3 Mar) run while SHLP02 is in construction, so site teams and equipment can move from SHLP02 to HVSS in early March.</li>
+    <li>Both vendors use longer working weeks (SHLP02 7 days, HVSS Mon–Sat). Both handovers stay well ahead of contract SC (SHLP02 12 Oct 2027, HVSS 30 Nov 2027).</li>
+  </ul>
+  <div class="src">Source: "Hydrant System Detail Schedule SHLP2" (PT Indokomas) and "Fire Hydrant HVSS CGK062 Area Schedule" (vendor MS Project), translated 9 Dec 2026. Dates inclusive.</div>
+</div>
+
+<script>
+const cs = getComputedStyle(document.documentElement);
+const tok = v => cs.getPropertyValue(v).trim();
+const C = {
+  text: tok('--color-text'), sec: tok('--color-text-secondary'), muted: tok('--color-text-muted'),
+  grid: tok('--color-border-light'), border: tok('--color-border'), surface: tok('--color-surface'),
+  err: tok('--color-error'), warn: tok('--color-warning'), bg2: tok('--color-bg-secondary'),
+  z: [tok('--qs-data-cat-01'), tok('--qs-data-cat-02'), tok('--qs-data-cat-03'), tok('--qs-data-cat-04'), tok('--qs-data-cat-05')]
+};
+const d = s => { const [y, m, dd] = s.split('-').map(Number); return Date.UTC(y, m - 1, dd); };
+const e = s => d(s) + 864e5;
+const fmt = t => Highcharts.dateFormat('%e %b %Y', t);
+
+// [project, row label, color index or 'n' (neutral) / 'o' (overlap), start, finish, critical]
+const ROWS = [
+  ['SHLP02', 'Area 3 – demolition → hydrotest', 0, '2026-11-25', '2027-01-15', false],
+  ['SHLP02', 'Area 4 – demolition → hydrotest', 1, '2026-12-12', '2027-02-17', true],
+  ['SHLP02', 'Manholes (12) + valves & hydrant', 'n', '2027-01-14', '2027-02-19', false],
+  ['SHLP02', 'Flushing + commissioning', 'n', '2027-02-20', '2027-02-28', true],
+  ['SHLP02', 'Zone overlap', 'o', [['2026-12-12', '2027-01-15', 'A3 × A4']]],
+  ['SHLP02', '◆ Milestones', 'm'],
+  ['HVSS', 'Engineering + HDPE procurement', 'n', '2027-01-11', '2027-05-29', false],
+  ['HVSS', 'West Area', 0, '2027-03-04', '2027-04-14', false],
+  ['HVSS', 'North Area', 1, '2027-03-23', '2027-05-19', false],
+  ['HVSS', 'East Area', 2, '2027-04-14', '2027-06-15', false],
+  ['HVSS', 'South Area', 3, '2027-05-06', '2027-07-09', true],
+  ['HVSS', 'T&C + DAMKAR + handover', 'n', '2027-06-25', '2027-07-19', true],
+  ['HVSS', 'Zone overlap', 'o', [['2027-03-23', '2027-04-14', 'W×N'], ['2027-04-14', '2027-05-19', 'N×E'], ['2027-05-06', '2027-06-15', 'E×S']]],
+  ['HVSS', '◆ Milestones', 'm']
+];
+const MS = {
+  SHLP02: [['2026-12-18', 'A3 excavation', false], ['2027-01-15', 'A3 hydrotest', false], ['2027-01-29', 'Valves on site', false],
+           ['2027-02-17', 'A4 hydrotest', true], ['2027-02-19', 'Mech. completion', true], ['2027-02-28', 'Cx complete', true]],
+  HVSS:   [['2027-02-12', 'PO HDPE', false], ['2027-03-04', '1st excavation', false], ['2027-05-29', 'HDPE batch 2', true],
+           ['2027-07-09', 'Construction completed', true], ['2027-07-17', 'DAMKAR certificate', true], ['2027-07-19', 'Handover', true]]
+};
+
+const cats = ROWS.map(r => r[1]);
+const bars = [], overlaps = [], ms = [];
+ROWS.forEach((r, y) => {
+  const [p, label, c] = r;
+  if (c === 'm') { MS[p].forEach(([t, n, cr]) => ms.push({ x: d(t) + 432e5, y, name: n, crit: cr, proj: p, color: cr ? C.err : C.text })); return; }
+  if (c === 'o') { r[3].forEach(([s, f, l]) => overlaps.push({ x: d(s), x2: e(f), y, name: l, proj: p, color: C.warn })); return; }
+  bars.push({ x: d(r[3]), x2: e(r[4]), y, name: label, proj: p, crit: r[5],
+              color: c === 'n' ? C.muted : C.z[c], borderColor: r[5] ? C.err : 'transparent', borderWidth: r[5] ? 1.5 : 0 });
+});
+const split = ROWS.findIndex(r => r[0] === 'HVSS');
+
+Highcharts.chart('chart', {
+  chart: { backgroundColor: 'transparent', style: { fontFamily: tok('--font-sans') }, spacingTop: 30 },
+  title: { text: null }, credits: { enabled: false }, legend: { enabled: false },
+  xAxis: [{
+    type: 'datetime', min: d('2026-11-16'), max: d('2027-08-02'), gridLineWidth: 1, gridLineColor: C.grid,
+    tickInterval: 14 * 864e5, labels: { format: '{value:%e %b}', style: { color: C.sec, fontSize: '10px' } }, lineColor: C.border, tickLength: 0,
+    plotLines: [
+      { value: d('2027-02-28') + 864e5, color: C.sec, width: 1, dashStyle: 'Dash', zIndex: 3,
+        label: { text: 'SHLP02 Cx complete → HVSS ground start (4 days)', rotation: 0, y: -8, x: 4, style: { color: C.sec, fontSize: '10px' } } }
+    ]
+  }, {
+    type: 'datetime', linkedTo: 0, opposite: true, tickInterval: 30 * 864e5, lineWidth: 0, tickLength: 0,
+    labels: { format: '{value:%b %Y}', style: { color: C.text, fontWeight: '600', fontSize: '11px' } }
+  }],
+  yAxis: {
+    title: { text: null }, categories: cats, reversed: true, gridLineWidth: 0, min: 0, max: cats.length - 1, staticScale: 34,
+    labels: { style: { color: C.text, fontSize: '11px' }, formatter() { return this.value.startsWith('◆') ? `<b>${this.value}</b>` : this.value; } },
+    plotBands: [
+      { from: -0.5, to: split - 0.5, color: 'transparent', label: { text: 'SHLP02', align: 'left', x: -2, y: -4, verticalAlign: 'top', style: { color: C.text, fontWeight: '700', fontSize: '12px' } } },
+      { from: split - 0.5, to: cats.length - 0.5, color: 'transparent', label: { text: 'HVSS', align: 'left', x: -2, y: -4, verticalAlign: 'top', style: { color: C.text, fontWeight: '700', fontSize: '12px' } } }
+    ],
+    plotLines: [{ value: split - 0.5, color: C.border, width: 1.5, zIndex: 3 }]
+  },
+  tooltip: {
+    backgroundColor: C.surface, borderColor: C.border, style: { color: C.text }, useHTML: true,
+    formatter() {
+      const p = this.point;
+      if (this.series.type === 'scatter') return `<b>${p.proj} ◆ ${p.name}</b><br>${fmt(this.x - 432e5)}${p.crit ? `<br><span style="color:${C.err}">Critical</span>` : ''}`;
+      const days = Math.round((this.x2 - this.x) / 864e5);
+      return `<b>${p.proj} – ${p.name}</b><br>${fmt(this.x)} → ${fmt(this.x2 - 864e5)}<br>${days} calendar days${p.crit ? `<br><span style="color:${C.err}">Critical</span>` : ''}`;
+    }
+  },
+  plotOptions: { xrange: { borderRadius: 3, pointPadding: 0.2, groupPadding: 0 }, series: { animation: { duration: 500 } } },
+  series: [
+    { type: 'xrange', name: 'Phases', data: bars,
+      dataLabels: { enabled: true, inside: true, align: 'left', formatter() { const w = (this.x2 - this.x) / 864e5; return w > 18 ? Highcharts.dateFormat('%e %b', this.x) + ' – ' + Highcharts.dateFormat('%e %b', this.x2 - 864e5) : ''; },
+        style: { fontSize: '10px', fontWeight: '600', color: 'contrast', textOutline: 'none' } } },
+    { type: 'xrange', name: 'Overlap', data: overlaps, pointPadding: 0.28,
+      dataLabels: { enabled: true, inside: true, format: '{point.name}', style: { fontSize: '10px', fontWeight: '700', color: 'contrast', textOutline: 'none' } } },
+    { type: 'scatter', name: 'Milestones', data: ms, zIndex: 5,
+      marker: { symbol: 'diamond', radius: 7, lineWidth: 1, lineColor: C.bg2 },
+      dataLabels: { enabled: true, rotation: -30, align: 'left', x: 3, y: -6, crop: false, overflow: 'allow', format: '{point.name}',
+        style: { fontSize: '10px', fontWeight: '600', textOutline: 'none', color: C.text } } }
+  ]
+});
+
+const tbl = (id, p) => {
+  document.getElementById(id).innerHTML = MS[p].map(([t, n, c]) =>
+    `<tr><td class="${c ? 'c' : ''}">${c ? '◆ ' : '◇ '}${n}</td><td class="d">${fmt(d(t))}</td></tr>`).join('');
+};
+tbl('t1', 'SHLP02'); tbl('t2', 'HVSS');
+</script>
+</body>
+</html>

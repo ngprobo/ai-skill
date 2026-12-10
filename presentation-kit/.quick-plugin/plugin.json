@@ -1,0 +1,13 @@
+{
+  "name": "presentation-kit",
+  "version": "0.3.0",
+  "author": "Probo Nogoya",
+  "description": "Explainers, explainer videos and recorded demos",
+  "skills": [
+    "blueprint-explainer",
+    "video-explainer-router",
+    "explainer-video-html-tts",
+    "explainer-video-hyperframes",
+    "recorded-demo-video"
+  ]
+}

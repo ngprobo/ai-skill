@@ -1,0 +1,11 @@
+{
+  "name": "design-extractor-kit",
+  "version": "0.3.0",
+  "author": "Probo Nogoya",
+  "description": "Extract design systems from PPTX/DOCX/HTML templates",
+  "skills": [
+    "pptx-design-extractor",
+    "docx-design-extractor",
+    "html-design-extractor"
+  ]
+}

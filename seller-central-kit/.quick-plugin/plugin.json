@@ -1,0 +1,11 @@
+{
+  "name": "seller-central-kit",
+  "version": "0.3.0",
+  "author": "Probo Nogoya",
+  "description": "Amazon Seller Central workflows",
+  "skills": [
+    "seller-central-account-setup",
+    "seller-central-listing-issues",
+    "seller-central-fba-inbound"
+  ]
+}

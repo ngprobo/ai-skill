@@ -1,0 +1,10 @@
+{
+  "name": "writing-kit",
+  "version": "0.3.0",
+  "author": "Probo Nogoya",
+  "description": "Technical writing (14 formats) and email writing (42 case types incl. OP1/OP2)",
+  "skills": [
+    "technical-writing",
+    "email-writing"
+  ]
+}

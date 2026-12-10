@@ -1,0 +1,14 @@
+{
+  "name": "cpi-safety-stack",
+  "version": "0.3.0",
+  "author": "Probo Nogoya",
+  "description": "CPI APJC monthly safety rhythm: UOR, top observations, vendor audit, overdue chase, monthly review",
+  "skills": [
+    "cpi-uor-report",
+    "select-top-safety-observations",
+    "cpi-vendor-audit-coverage",
+    "safety-vendor-audit-tentative-list",
+    "list-overdue-safety-observations",
+    "cpi-monthly-safety-review"
+  ]
+}

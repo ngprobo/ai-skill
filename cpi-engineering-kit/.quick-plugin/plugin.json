@@ -1,0 +1,10 @@
+{
+  "name": "cpi-engineering-kit",
+  "version": "0.3.0",
+  "author": "Probo Nogoya",
+  "description": "Engineering drawings to data: P&ID and SLD to knowledge graph, system check, system description",
+  "skills": [
+    "pid-to-kg-quick",
+    "sld-to-kg"
+  ]
+}

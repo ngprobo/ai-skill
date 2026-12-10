@@ -1,0 +1,12 @@
+*.xlsx
+*.xlsm
+*.pdf
+!third_party/**/*.pdf
+config.yaml
+.DS_Store
+__pycache__/
+*.duckdb
+*.png
+_archive/
+node_modules/
+*.mp4

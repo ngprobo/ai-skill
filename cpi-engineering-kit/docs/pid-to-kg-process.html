@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>pid-to-kg-quick · the whole process</title><style>
+  :root{
+    --bg:#0f1720; --panel:#16212d; --ink:#e8eef5; --muted:#9fb0c2; --rule:#2a3a4c;
+    --user:#f2a93b; --agent:#4fa3ff; --rp:#7bd88f; --rev:#c792ea; --out:#ff7a90; --gate:#ffd166;
+    --auto:#4fd1c5; --guided:#f6ad55;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  header{padding:28px 40px 8px}
+  h1{margin:0 0 6px;font-size:30px;letter-spacing:.2px}
+  .sub{color:var(--muted);max-width:1500px}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;margin:16px 0 4px;color:var(--muted);font-size:13px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+  #canvas{position:relative;margin:10px 40px 60px;width:max-content}
+  svg#wires{position:absolute;inset:0;pointer-events:none;overflow:visible}
+  .grid{display:grid;grid-template-columns:170px repeat(8, 330px);grid-auto-rows:auto;gap:0}
+  .colhead{position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 12px;border-bottom:2px solid var(--rule);font-weight:700;font-size:15px}
+  .colhead small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+  .lane{padding:14px 12px;border-bottom:1px solid var(--rule);font-weight:700;display:flex;flex-direction:column;justify-content:center}
+  .lane small{font-weight:400;color:var(--muted);font-size:12px;margin-top:4px}
+  .cell{padding:12px 10px;border-bottom:1px solid var(--rule);border-left:1px dashed #223040;display:flex;flex-direction:column;gap:10px;min-height:60px}
+  .card{position:relative;z-index:2;background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--c,#888);border-radius:8px;padding:9px 11px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .card h4{margin:0 0 4px;font-size:13.5px}
+  .card p,.card li{margin:0;color:#cfd9e4;font-size:12.5px}
+  .card ul{margin:4px 0 0;padding-left:17px}
+  .card code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#e6f1ff;background:#0c131b;padding:0 4px;border-radius:3px}
+  .u{--c:var(--user)} .a{--c:var(--agent)} .r{--c:var(--rp)} .v{--c:var(--rev)} .o{--c:var(--out)}
+  .tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:9px;margin-right:4px;vertical-align:1px}
+  .tA{background:var(--auto);color:#062a27} .tG{background:var(--guided);color:#3a2300}
+  .gate{position:relative;z-index:2;border:2px solid var(--gate);background:#2a2410;border-radius:10px;padding:9px 11px}
+  .gate h4{margin:0 0 4px;color:var(--gate);font-size:13.5px}
+  .gate h4::before{content:"◆ ";}
+  .gate li,.gate p{font-size:12.5px;color:#f3e7c0;margin:0}
+  .gate ul{margin:2px 0 0;padding-left:17px}
+  .lanehead-user{color:var(--user)} .lanehead-agent{color:var(--agent)} .lanehead-rp{color:var(--rp)} .lanehead-rev{color:var(--rev)} .lanehead-out{color:var(--out)} .lanehead-gate{color:var(--gate)}
+  .band{grid-column:1 / -1;padding:18px 12px 8px;font-weight:700;font-size:17px;border-bottom:2px solid var(--rule);color:var(--muted)}
+  .wide{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:14px 10px 18px;grid-column:2 / -1;border-bottom:1px solid var(--rule)}
+  .wide3{grid-template-columns:repeat(3,1fr)}
+  .depths{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+  .depths div{background:#0c131b;border-radius:6px;padding:6px;font-size:12px;color:#d6e2ee}
+  .depths b{display:block;color:var(--rev)}
+  footer{color:var(--muted);padding:0 40px 40px;font-size:12px}
+</style></head><body>
+<header>
+  <h1>P&amp;ID → Knowledge Graph (Quick) · the whole process</h1>
+  <div class="sub">From a P&amp;ID / schematic PDF to a queryable process knowledge graph: what is upstream and downstream of every tank, pump and valve; which instrument measures what; which loops control what. Six steps after setup; each ends at a gate. <b>Scripts</b> do everything deterministic (probe, render, tiles, hints, build, QA, DuckDB, DEXPI). <b>The agent</b> reads the drawing and writes one extraction file per sheet. <b>The engineer</b> (FRE / FE) decides whether the graph can be used. Quick adaptation of <code>ScottDuncanAI/pid-to-kg</code> 0.1.0 (MIT): package flattened into <code>pidkg_flat.py</code>, driven by <code>quick_runner.py</code>. Tested 2026-12-10 on <code>CGK062-SD-M-1008</code> Overall Fire Hydrant Schematics.</div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--user)"></i>User / CPI PM decides</span>
+    <span><i class="sw" style="background:var(--agent)"></i>Agent (Quick · probo-mode)</span>
+    <span><i class="sw" style="background:var(--rp)"></i>quick_runner.py · pidkg_flat.py</span>
+    <span><i class="sw" style="background:var(--rev)"></i>Check: QA report · engineer review</span>
+    <span><i class="sw" style="background:var(--out)"></i>Files in artifacts/pid_&lt;plant_id&gt;/</span>
+    <span><i class="sw" style="background:var(--gate)"></i>Gate</span>
+    <span><span class="tag tA">VECTOR</span>CAD-exported PDF with text layer</span>
+    <span><span class="tag tG">SCAN</span>scanned / outlined text (no OCR on Quick)</span>
+  </div>
+</header>
+<div id="canvas"><svg id="wires"></svg>
+<div class="grid">
+  <div class="colhead">Lane</div>
+  <div class="colhead">0 · Setup<small>copy PDF, load pidkg</small></div>
+  <div class="colhead">1 · Probe<small>classify pages, pick sheets</small></div>
+  <div class="colhead">2 · Render + orient<small>page, overview, tiles</small></div>
+  <div class="colhead">3 · Hints<small>text-layer tag candidates</small></div>
+  <div class="colhead">4 · Extract<small>agent reads each sheet</small></div>
+  <div class="colhead">5 · Build + QA loop<small>graph, DuckDB, DEXPI, QA</small></div>
+  <div class="colhead">6 · Report + query<small>summary, examples, review</small></div>
+  <div class="colhead">Use<small>questions, MOP, SOW, handover</small></div>
+
+  <!-- USER -->
+  <div class="lane lanehead-user">User<small>CPI PM · decides</small></div>
+  <div class="cell"><div class="card u" id="u0"><h4>First prompt</h4><p>"Convert <code>CGK062-SD-M-1008 … HYDRANT … SCHEMATICS.pdf</code> into a knowledge graph. Plant name CGK062 Fire Hydrant."</p></div></div>
+  <div class="cell"><div class="card u" id="u1"><h4>Names the sheets and revision</h4><ul><li>which pages are P&amp;ID / schematic (not spec, layout, notes)</li><li>which revision when two exist (e.g. "system normalisation A / B")</li><li>one system per graph</li></ul></div></div>
+  <div class="cell"><div class="card u" id="u2"><h4>Confirms orientation if asked</h4><p>Only when the overview text is not upright and the title block disagrees.</p></div></div>
+  <div class="cell"></div>
+  <div class="cell"><div class="card u" id="u4"><h4>Answers unreadable tags</h4><p>Gives the tag or says "leave unreadable". Never guessed by the agent.</p></div></div>
+  <div class="cell"></div>
+  <div class="cell"><div class="card u" id="u6"><h4>Accepts as draft</h4><p>Knows it is machine-extracted; sends to FRE / FE for review before any design, MOP or safety use.</p></div></div>
+  <div class="cell"><div class="card u" id="u7"><h4>Asks the graph</h4><ul><li>"What is downstream of TK-FH-P1?"</li><li>"Which valves isolate FHPR-1-01?"</li><li>"What feeds the ring main?"</li><li>battery limits and tie-ins for SOW / SIMOP</li></ul></div></div>
+
+  <!-- AGENT -->
+  <div class="lane lanehead-agent">Agent<small>reads drawings, writes extraction, fixes</small></div>
+  <div class="cell"><div class="card a" id="a0"><h4>Loads the skill</h4><ul><li><code>file_copy</code> PDF from the device to <code>tmp/</code> (scripts cannot read the device)</li><li><code>exec(quick_runner.py)</code> → <code>ns = load_pidkg(SKILL_DIR)</code></li><li>chooses <code>plant_id</code> like <code>cgk062_fh</code> (no hyphen)</li></ul></div></div>
+  <div class="cell"><div class="card a" id="a1"><h4>Reports the probe in one line</h4><p>"1 vector sheet with text layer, A0, PDF rotation 270." Long PDF → asks which pages.</p></div></div>
+  <div class="cell"><div class="card a" id="a2"><h4>Opens overview_grid.png</h4><ul><li>reads title block, legend, notes</li><li>orients by drawing labels, not title block</li><li>re-renders with <code>rotation=90</code> if needed</li></ul></div></div>
+  <div class="cell"><div class="card a" id="a3"><h4>Skims the hints</h4><p>Notes tags like <code>FHPR-1-01</code>, <code>FHJPR-1-01</code>; does not copy them blindly. Scan pages: none (no OCR), reads more carefully.</p></div></div>
+  <div class="cell"><div class="card a" id="a4"><h4>Writes extract/page_NN.json</h4><ul><li>overview → every non-blank tile → zoom crops (<code>crop(W,1,bbox,1.5)</code>)</li><li>equipment with schedule data (kPa, L/s, kW, driver)</li><li>valves on lines in flow order (<code>path</code>)</li><li>instruments: tag or <code>function</code> (PS, PG, FM)</li><li>off-page connectors, boundaries (city water, ring main)</li><li><code>kind</code> from ontology only; <code>unreadable</code> = list of strings</li><li>saves before the next sheet</li></ul></div></div>
+  <div class="cell"><div class="card a" id="a5"><h4>Runs build()</h4><p><code>build(ns, W, "cgk062_fh", …)</code></p></div><div class="card a" id="a5b"><h4>Fixes and rebuilds</h4><ul><li>errors first, then every warning re-checked on the drawing</li><li><code>duplicate_tag</code> → unique id + note</li><li><code>component_not_connected</code> → add to a line path</li><li>DuckDB locked → new work dir</li></ul></div></div>
+  <div class="cell"><div class="card a" id="a6"><h4>Reports to the user</h4><ul><li>where the outputs are</li><li>counts: equipment, instruments, valves, loops</li><li>2–3 flow paths from <code>summary.md</code></li><li>DEXPI status; open warnings and why</li><li>"needs engineering review"</li></ul></div></div>
+  <div class="cell"><div class="card a" id="a7"><h4>Answers with the graph</h4><ul><li><code>q(W, "SELECT * FROM downstream('TK-FH-P1')")</code></li><li><code>upstream(id)</code>, <code>equipment_flow</code>, <code>instruments</code>, <code>loops</code></li><li>feeds MoM / SOW battery limit, MOP isolation list (draft)</li></ul></div></div>
+
+  <!-- SCRIPTS -->
+  <div class="lane lanehead-rp">Scripts<small>quick_runner.py · pidkg_flat.py</small></div>
+  <div class="cell"><div class="card r" id="r0"><h4>load_pidkg()</h4><p>Executes the flattened <code>pidkg</code> package in sections (Quick blocks <code>sys.path</code>, <code>__file__</code>, <code>importlib</code>, <code>.format()</code>). Needs pypdfium2, Pillow, pydantic, DuckDB, lxml, numpy — all present on Quick.</p></div></div>
+  <div class="cell"><div class="card r" id="r1"><h4>probe()</h4><p>Page class per page: <code>vector_text</code> · <code>vector_outlined</code> · <code>raster</code> · <code>raster_with_text</code> · <code>hybrid</code>; writes <code>manifest.json</code>.</p></div></div>
+  <div class="cell"><div class="card r" id="r2"><h4>render()</h4><ul><li>vector: from vectors at 5000 px long edge; raster: 4000 px</li><li>1400 px tiles, 200 px overlap, blank tiles flagged</li><li>overview 1568 px + tile grid</li></ul></div></div>
+  <div class="cell"><div class="card r" id="r3"><h4>hints()</h4><p>Tag-shaped runs from the PDF text layer with positions. OCR (rapidocr) is not installed on Quick: scans get no hints.</p></div></div>
+  <div class="cell"><div class="card r"><h4>crop()</h4><p>Zoomed region of <code>page.png</code> by normalised bbox, for small text and crowded areas.</p></div></div>
+  <div class="cell"><div class="card r" id="r5"><h4>build() · graph</h4><ul><li>validates every page file against the schema</li><li>merges by tag across sheets, splits pipes into segments</li><li>links off-page connectors; derives loops (ISA-5.1)</li></ul></div><div class="card r" id="r5b"><h4>run_qa · export_dexpi</h4><p>QA codes: <code>unresolved_reference</code>, <code>equipment_not_connected</code>, <code>unmatched_off_page</code>, <code>tiles_not_reviewed</code>, <code>possible_missed_tags</code>. DEXPI 2.0.1 written only if XSD + model check pass.</p></div></div>
+  <div class="cell"><div class="card r" id="r6"><h4>write_summary · write_duckdb</h4><p>LLM-ready <code>summary.md</code>; DuckDB views <code>equipment</code>, <code>equipment_flow</code>, <code>instruments</code>, <code>loops</code>, <code>signals</code>; macros <code>upstream()</code>, <code>downstream()</code>.</p></div></div>
+  <div class="cell"><div class="card r"><h4>q()</h4><p>Read-only SQL on <code>graph.duckdb</code>. Export to GraphML / Neo4j available upstream.</p></div></div>
+
+  <!-- CHECK -->
+  <div class="lane lanehead-rev">Check<small>QA report · engineer review</small></div>
+  <div class="cell"><div class="card v"><h4>Who checks</h4><p>The QA report checks the extraction against itself, the tiles and the hints. A FRE / FE engineer checks the graph against the design before it is used.</p></div></div>
+  <div class="cell"></div>
+  <div class="cell"><div class="card v" id="v2"><h4>Orientation check</h4><p>Text upright on <code>overview_grid.png</code>; tile count matches the sheet.</p></div></div>
+  <div class="cell"></div>
+  <div class="cell"><div class="card v" id="v4"><h4>Self-check before saving</h4><p>Every line has two ends; every valve sits on a path; every instrument has <code>measures</code> or a reason; <code>tiles_reviewed</code> lists every non-blank tile.</p></div></div>
+  <div class="cell"><div class="card v" id="v5"><h4>qa_report.md</h4><p>Errors must be zero. Each warning points to the tile to re-check. True-on-drawing warnings stay and go in the report (e.g. off-page to a drawing not supplied).</p></div></div>
+  <div class="cell"><div class="card v" id="v6"><h4>Engineer review</h4><p>FRE / FE confirm equipment, isolation valves and battery limits against the design and site. Machine-extracted: never used alone for design, MOP or safety decisions.</p></div></div>
+  <div class="cell"></div>
+
+  <!-- FILES -->
+  <div class="lane lanehead-out">Files<small>in artifacts/pid_&lt;plant_id&gt;/</small></div>
+  <div class="cell"><div class="card o"><h4>tmp/&lt;drawing&gt;.pdf</h4><p>copied from <code>~/Downloads/…</code></p></div></div>
+  <div class="cell"><div class="card o" id="o1"><h4>manifest.json</h4><p>source PDF, plant name, page classes</p></div></div>
+  <div class="cell"><div class="card o" id="o2"><h4>pages/page_NN/</h4><p><code>page.png</code>, <code>overview.png</code>, <code>overview_grid.png</code>, <code>tiles/rRcC.png</code>, <code>tiles.json</code></p></div></div>
+  <div class="cell"><div class="card o" id="o3"><h4>hints/page_NN.json</h4><p>tag candidates with page positions</p></div></div>
+  <div class="cell"><div class="card o" id="o4"><h4>extract/page_NN.json</h4><p>sheet, equipment, components, instruments, lines, signals, off-page, boundaries, unreadable, tiles_reviewed</p></div></div>
+  <div class="cell"><div class="card o" id="o5"><h4>kg/</h4><p><code>graph.json</code>, <code>graph.duckdb</code>, <code>qa_report.md</code>, <code>graph.dexpi.xml</code>, <code>dexpi_export_report.md</code></p></div></div>
+  <div class="cell"><div class="card o" id="o6"><h4>kg/summary.md</h4><p>sheets, equipment-to-equipment flow, equipment, instruments, loops, off-page links</p></div></div>
+  <div class="cell"><div class="card o" id="o7"><h4>Hand-offs</h4><p>chat-log in CPI-Kiro (work-documentation); draft MoM / SOW / MOP inputs; <code>quick-plugins/cpi-engineering-kit/examples/</code></p></div></div>
+
+  <!-- GATES -->
+  <div class="lane lanehead-gate">Gate<small>nothing moves on until it holds</small></div>
+  <div class="cell"><div class="gate"><h4>Ready</h4><ul><li><code>load_pidkg</code> runs</li><li>PDF in the workspace</li><li><code>plant_id</code> valid</li></ul></div></div>
+  <div class="cell"><div class="gate" id="g1"><h4>Gate 1 · scope</h4><ul><li>only P&amp;ID / schematic pages</li><li>one system, one revision</li></ul></div></div>
+  <div class="cell"><div class="gate" id="g2"><h4>Gate 2 · readable</h4><ul><li>text upright</li><li>small tags legible at tile zoom</li><li><span class="tag tG">SCAN</span>low resolution flagged</li></ul></div></div>
+  <div class="cell"><div class="gate" id="g3"><h4>Gate 3 · hints in hand</h4><ul><li><span class="tag tA">VECTOR</span>hints written</li><li><span class="tag tG">SCAN</span>"no OCR" noted for the report</li></ul></div></div>
+  <div class="cell"><div class="gate" id="g4"><h4>Gate 4 · every sheet saved</h4><ul><li>one file per sheet</li><li>self-check holds</li><li>nothing invented</li></ul></div></div>
+  <div class="cell"><div class="gate" id="g5"><h4>Gate 5 · QA clean</h4><ul><li>0 errors</li><li>every warning re-checked</li><li>DEXPI valid, or failure reported (no stale file)</li></ul></div></div>
+  <div class="cell"><div class="gate" id="g6"><h4>Gate 6 · reviewed</h4><ul><li>report delivered with open issues</li><li>engineer review requested or done</li></ul></div></div>
+  <div class="cell"><div class="gate"><h4>Fit to use</h4><ul><li>reviewed graph only</li><li>source sheet cited for every answer</li></ul></div></div>
+
+  <div class="band">Cross-cutting: the CGK062 test, what Quick changed, and the rules</div>
+  <div class="lane lanehead-rev">CGK062 test<small>2026-12-10</small></div>
+  <div class="wide">
+    <div class="card r"><h4>Input</h4><p><code>CGK062-SD-M-1008</code> Overall Fire Hydrant Schematics · <span class="tag tA">VECTOR</span> · A0 · 5000 × 3532 px · 12 tiles · 8 tag hints.</p></div>
+    <div class="card o"><h4>Graph</h4><p><b>55 nodes, 68 edges</b>: 5 equipment (2 tanks, duty + standby diesel pumps, jockey pump), 14 valves and fittings, 4 instruments, 25 pipe segments, 4 boundaries, 1 off-page.</p></div>
+    <div class="card v"><h4>QA</h4><p>0 errors · 2 warnings, both true on the drawing: Phase 2 tank is future; fuel tank sheet <code>CGK061-SD-M-1030</code> not supplied · 14 flow edges inferred.</p></div>
+    <div class="card a"><h4>Not yet done</h4><p>~25 hydrant pillars and ring-main valves summarised as one boundary; pump control panel not modelled as loops (0 loops).</p></div>
+  </div>
+  <div class="lane lanehead-rp">Quick changes</div>
+  <div class="wide">
+    <div class="card r"><h4>Flattened package</h4><p><code>pidkg/</code> merged into <code>pidkg_flat.py</code>; relative imports removed; name clashes renamed.</p></div>
+    <div class="card r"><h4>Three edits</h4><p><code>.format()</code> → <code>.replace()</code> in the DuckDB view; error text without <code>type().__name__</code>; DEXPI model path from <code>PIDKG_ROOT</code>.</p></div>
+    <div class="card r"><h4>Runner</h4><p><code>quick_runner.py</code>: probe, render, crop, hints, build, q. Replaces the CLI scripts that need <code>sys.path</code>.</p></div>
+    <div class="card r"><h4>No OCR</h4><p>rapidocr is not installed on Quick: no hints and no auto-rotation on scans; <code>possible_missed_tags</code> does not run.</p></div>
+  </div>
+  <div class="lane lanehead-agent">Rules</div>
+  <div class="wide wide3">
+    <div class="card a"><h4>Record only what is drawn</h4><p>Unclear → lower <code>confidence</code> or <code>unreadable</code>. Never invent tags, connections or loops to look complete.</p></div>
+    <div class="card a"><h4>Start from schematics</h4><p>Overall schematics carry connectivity; layouts and plans do not. Equipment schedules go into <code>attributes</code>.</p></div>
+    <div class="card u"><h4>Engineer before use</h4><p>Machine-extracted. FRE / FE review before design, MOP, SIMOP or safety decisions. Private drawings stay in the private repo.</p></div>
+  </div>
+</div></div>
+<footer>Source: pid-to-kg-quick SKILL.md (Quick adaptation of ScottDuncanAI/PID-to-Knowledge-Graph 0.1.0, MIT; DEXPI files CC BY 4.0) and the CGK062-SD-M-1008 test run. Layout after PresentationKit process diagram. Generated 2026-12-10.</footer>
+<script>
+// Wires: the main flow between steps and lanes, drawn as SVG curves between card edges.
+const flows = [
+  ["u0","a0"],["a0","r0"],["r0","a1"],
+  ["u1","a1"],["a1","r1"],["r1","g1"],["g1","a2"],
+  ["a2","r2"],["r2","v2"],["v2","g2"],["u2","g2"],["g2","a3"],
+  ["a3","r3"],["r3","g3"],["g3","a4"],
+  ["u4","a4"],["a4","v4"],["v4","g4"],["g4","a5"],
+  ["a5","r5"],["r5","r5b"],["r5b","v5"],["v5","a5b"],["a5b","g5"],["g5","a6"],
+  ["a6","r6"],["r6","v6"],["v6","g6"],["u6","g6"],["g6","a7"],["a7","u7"],
+  ["r1","o1"],["r2","o2"],["r3","o3"],["a4","o4"],["r5","o5"],["r6","o6"],["a7","o7"]
+];function draw(){
+  const svg=document.getElementById('wires'), canvas=document.getElementById('canvas');
+  const cb=canvas.getBoundingClientRect();
+  svg.setAttribute('width',canvas.scrollWidth); svg.setAttribute('height',canvas.scrollHeight);
+  svg.innerHTML='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6f87a3"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffd166"/></marker></defs>';
+  for(const [a,b] of flows){
+    const A=document.getElementById(a), B=document.getElementById(b); if(!A||!B) continue;
+    const ra=A.getBoundingClientRect(), rb=B.getBoundingClientRect();
+    const ax=ra.left-cb.left, ay=ra.top-cb.top, bx=rb.left-cb.left, by=rb.top-cb.top;
+    let x1,y1,x2,y2,c1x,c1y,c2x,c2y;
+    const sameCol = Math.abs((ax+ra.width/2)-(bx+rb.width/2))<120;
+    if(sameCol){
+      const down = by>ay;
+      x1=ax+ra.width/2; y1=down?ay+ra.height:ay; x2=bx+rb.width/2; y2=down?by:by+rb.height;
+      const d=Math.max(30,Math.abs(y2-y1)/2); c1x=x1; c1y=y1+(down?d:-d); c2x=x2; c2y=y2-(down?d:-d);
+    } else {
+      const right = bx>ax;
+      x1=right?ax+ra.width:ax; y1=ay+Math.min(ra.height/2,40); x2=right?bx:bx+rb.width; y2=by+Math.min(rb.height/2,40);
+      const d=Math.max(40,Math.abs(x2-x1)/2); c1x=x1+(right?d:-d); c1y=y1; c2x=x2-(right?d:-d); c2y=y2;
+    }
+    const gate=b.startsWith('g')||a.startsWith('g');
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d',`M${x1},${y1} C${c1x},${c1y} ${c2x},${c2y} ${x2},${y2}`);
+    p.setAttribute('fill','none'); p.setAttribute('stroke',gate?'#ffd166':'#6f87a3');
+    p.setAttribute('stroke-width',gate?2.2:1.6); p.setAttribute('opacity',gate?.9:.75);
+    if(b.startsWith('o')) p.setAttribute('stroke-dasharray','4 4');
+    p.setAttribute('marker-end',gate?'url(#ahg)':'url(#ah)');
+    svg.appendChild(p);
+  }
+}
+window.addEventListener('load',draw); window.addEventListener('resize',draw);
+</script>
+</body></html>

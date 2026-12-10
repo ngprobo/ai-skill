@@ -1,0 +1,74 @@
+flowchart TD
+  PLN_A1(("PLN-A1<br/>utility_source"))
+  PLN_A2(("PLN-A2<br/>utility_source"))
+  MVSB_1[["MVSB-1<br/>switchboard"]]
+  BUS_1A[/"BUS-1A<br/>busbar"/]
+  BUS_1B[/"BUS-1B<br/>busbar"/]
+  INC_1["INC-1<br/>circuit_breaker"]
+  INC_2["INC-2<br/>circuit_breaker NO"]
+  BC_1["BC-1<br/>circuit_breaker NO"]
+  VCB_F1["VCB-F1<br/>circuit_breaker"]
+  VCB_F2["VCB-F2<br/>circuit_breaker"]
+  VCB_F3["VCB-F3<br/>circuit_breaker"]
+  VCB_F4["VCB-F4<br/>circuit_breaker"]
+  PONTOON_RMU[["PONTOON-RMU<br/>rmu"]]
+  RMU_1_1C[["RMU-1.1C<br/>rmu"]]
+  RMU_1_1C_LI["RMU-1.1C-LI<br/>circuit_breaker"]
+  RMU_1_1C_LO["RMU-1.1C-LO<br/>circuit_breaker"]
+  RMU_1_1C_RBUS[/"RMU-1.1C-RBUS<br/>busbar"/]
+  RMU_1_1C_VFI["RMU-1.1C-VFI<br/>vfi"]
+  XFMR_1_1C{{"XFMR-1.1C<br/>transformer"}}
+  RMU_1_1A[["RMU-1.1A<br/>rmu"]]
+  RMU_1_1A_LI["RMU-1.1A-LI<br/>circuit_breaker"]
+  RMU_1_1A_LO["RMU-1.1A-LO<br/>circuit_breaker"]
+  RMU_1_1A_RBUS[/"RMU-1.1A-RBUS<br/>busbar"/]
+  RMU_1_1A_VFI["RMU-1.1A-VFI<br/>vfi"]
+  XFMR_1_1A{{"XFMR-1.1A<br/>transformer"}}
+  RMU_1_1B[["RMU-1.1B<br/>rmu"]]
+  RMU_1_1B_LI["RMU-1.1B-LI<br/>circuit_breaker"]
+  RMU_1_1B_LO["RMU-1.1B-LO<br/>circuit_breaker"]
+  RMU_1_1B_RBUS[/"RMU-1.1B-RBUS<br/>busbar"/]
+  RMU_1_1B_VFI["RMU-1.1B-VFI<br/>vfi"]
+  XFMR_1_1B{{"XFMR-1.1B<br/>transformer"}}
+  RMU_1_1MA[["RMU-1.1MA<br/>rmu"]]
+  RMU_1_1MA_LI["RMU-1.1MA-LI<br/>circuit_breaker"]
+  RMU_1_1MA_LO["RMU-1.1MA-LO<br/>circuit_breaker"]
+  RMU_1_1MA_RBUS[/"RMU-1.1MA-RBUS<br/>busbar"/]
+  RMU_1_1MA_VFI["RMU-1.1MA-VFI<br/>vfi"]
+  XFMR_TYP{{"XFMR-TYP<br/>transformer"}}
+  NOP_1["NOP-1<br/>load_break_switch NO"]
+  UPS_DC["UPS-DC<br/>ups"]
+  PLN_A1 --- INC_1
+  INC_1 --- BUS_1A
+  PLN_A2 --- INC_2
+  INC_2 --- BUS_1B
+  BUS_1A --- BC_1
+  BC_1 --- BUS_1B
+  BUS_1A --- VCB_F1
+  BUS_1A --- VCB_F2
+  BUS_1A --- VCB_F3
+  BUS_1B --- VCB_F4
+  VCB_F3 --- PONTOON_RMU
+  RMU_1_1C_LI --- RMU_1_1C_RBUS
+  RMU_1_1C_RBUS --- RMU_1_1C_LO
+  RMU_1_1C_RBUS --- RMU_1_1C_VFI
+  RMU_1_1C_VFI --- XFMR_1_1C
+  RMU_1_1A_LI --- RMU_1_1A_RBUS
+  RMU_1_1A_RBUS --- RMU_1_1A_LO
+  RMU_1_1A_RBUS --- RMU_1_1A_VFI
+  RMU_1_1A_VFI --- XFMR_1_1A
+  RMU_1_1B_LI --- RMU_1_1B_RBUS
+  RMU_1_1B_RBUS --- RMU_1_1B_LO
+  RMU_1_1B_RBUS --- RMU_1_1B_VFI
+  RMU_1_1B_VFI --- XFMR_1_1B
+  RMU_1_1MA_LI --- RMU_1_1MA_RBUS
+  RMU_1_1MA_RBUS --- RMU_1_1MA_LO
+  RMU_1_1MA_RBUS --- RMU_1_1MA_VFI
+  RMU_1_1MA_VFI --- XFMR_TYP
+  VCB_F1 --- RMU_1_1C_LI
+  RMU_1_1C_LO --- RMU_1_1A_LI
+  VCB_F2 --- RMU_1_1A_LI
+  RMU_1_1A_LO --- RMU_1_1MA_LI
+  RMU_1_1MA_LO --- NOP_1
+  NOP_1 --- RMU_1_1B_LO
+  VCB_F4 --- RMU_1_1B_LI

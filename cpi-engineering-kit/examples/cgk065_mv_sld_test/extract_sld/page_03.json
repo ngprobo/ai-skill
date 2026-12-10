@@ -1,0 +1,936 @@
+{
+ "schema": "sld-1.0",
+ "page": 3,
+ "sheet": {
+  "drawing_number": "CGK065-TATA-RFA-SD-E-111-R1 (CGK065-SD-MEP-E-ZZ-7200)",
+  "title": "Electrical services - MV single line diagram",
+  "revision": "R1",
+  "issue_status": "shop drawing, revision marked (cloud 1)",
+  "legend_notes": [
+   "Ref EPMS one-line CGK063-DSCO-ZZ-ZZ-DR-E-7302",
+   "Control of switching from one local panel; electrical interlocks prevent paralleling the two incoming utility sources",
+   "Open loop protection scheme reconfigures open connection to restore healthy loop portions",
+   "Relay settings to be confirmed by coordination study"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "PLN-A1",
+   "kind": "utility_source",
+   "name": "Utility incomer A (Day 1), PLN 20 kV substation (PLN meter)",
+   "voltage_kv": 20
+  },
+  {
+   "id": "PLN-A2",
+   "kind": "utility_source",
+   "name": "Utility incomer A (future)",
+   "voltage_kv": 20,
+   "status": "future"
+  },
+  {
+   "id": "MVSB-1",
+   "kind": "switchboard",
+   "name": "20 kV MV switchboard, existing Pontoon Bridge switch room L1 MV-1A/1B",
+   "voltage_kv": 20,
+   "attributes": {
+    "bus": "20kV 1250A 25kA 3s AIS"
+   }
+  },
+  {
+   "id": "BUS-1A",
+   "kind": "busbar",
+   "part_of": "MVSB-1",
+   "voltage_kv": 20,
+   "attributes": {
+    "rating": "1250A 25kA 3s"
+   }
+  },
+  {
+   "id": "BUS-1B",
+   "kind": "busbar",
+   "part_of": "MVSB-1",
+   "voltage_kv": 20,
+   "attributes": {
+    "rating": "1250A 25kA 3s"
+   }
+  },
+  {
+   "id": "INC-1",
+   "kind": "circuit_breaker",
+   "name": "Incomer 1 VCB",
+   "part_of": "MVSB-1",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630,
+    "type": "VCB motorised, BTC/MTC"
+   }
+  },
+  {
+   "id": "CT-INC-1",
+   "kind": "ct",
+   "part_of": "MVSB-1",
+   "attributes": {
+    "ratio": "500/1A",
+    "cores": "bus prot 5P20 10VA; metering CL0.5 5VA; OC/EF 5P20 15VA; L-DIFF CLX"
+   }
+  },
+  {
+   "id": "VT-INC-1",
+   "kind": "vt",
+   "part_of": "MVSB-1",
+   "attributes": {
+    "ratio": "20kV/\u221a3 / 110V/\u221a3",
+    "class": "CL1.0 100VA",
+    "qty": "3 cable VTs"
+   }
+  },
+  {
+   "id": "REL-INC-1",
+   "kind": "relay",
+   "name": "OC/EF (IDMTL) + line differential + PQM"
+  },
+  {
+   "id": "INC-2",
+   "kind": "circuit_breaker",
+   "name": "Incomer 2 VCB",
+   "part_of": "MVSB-1",
+   "normal_state": "open",
+   "attributes": {
+    "rated_current_a": 630,
+    "type": "VCB motorised, BTC/MTC"
+   }
+  },
+  {
+   "id": "CT-INC-2",
+   "kind": "ct",
+   "part_of": "MVSB-1",
+   "attributes": {
+    "ratio": "500/1A",
+    "cores": "bus prot 5P20 10VA; metering CL0.5 5VA; OC/EF 5P20 15VA; L-DIFF CLX"
+   }
+  },
+  {
+   "id": "VT-INC-2",
+   "kind": "vt",
+   "part_of": "MVSB-1",
+   "attributes": {
+    "ratio": "20kV/\u221a3 / 110V/\u221a3",
+    "class": "CL1.0 100VA",
+    "qty": "3 cable VTs"
+   }
+  },
+  {
+   "id": "REL-INC-2",
+   "kind": "relay",
+   "name": "OC/EF (IDMTL) + line differential + PQM"
+  },
+  {
+   "id": "BC-1",
+   "kind": "circuit_breaker",
+   "name": "Bus coupler VCB",
+   "part_of": "MVSB-1",
+   "normal_state": "open",
+   "attributes": {
+    "rated_current_a": 630
+   },
+   "notes": "normal state inferred from interlock note: no paralleling of two utility sources"
+  },
+  {
+   "id": "REL-BC",
+   "kind": "relay",
+   "name": "OC/EF + L-DIFF"
+  },
+  {
+   "id": "VCB-F1",
+   "kind": "circuit_breaker",
+   "name": "Outgoing feeder F1 VCB",
+   "part_of": "MVSB-1",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630,
+    "type": "VCB motorised"
+   }
+  },
+  {
+   "id": "CT-F1",
+   "kind": "ct",
+   "part_of": "MVSB-1",
+   "attributes": {
+    "ratio": "500/1A",
+    "cores": "5P20 15VA; CL0.5 15VA 500/5A"
+   }
+  },
+  {
+   "id": "REL-F1",
+   "kind": "relay",
+   "name": "OC/EF IDMTL + L-DIFF + DPM"
+  },
+  {
+   "id": "VCB-F2",
+   "kind": "circuit_breaker",
+   "name": "Outgoing feeder F2 VCB",
+   "part_of": "MVSB-1",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630,
+    "type": "VCB motorised"
+   }
+  },
+  {
+   "id": "CT-F2",
+   "kind": "ct",
+   "part_of": "MVSB-1",
+   "attributes": {
+    "ratio": "500/1A",
+    "cores": "5P20 15VA; CL0.5 15VA 500/5A"
+   }
+  },
+  {
+   "id": "REL-F2",
+   "kind": "relay",
+   "name": "OC/EF IDMTL + L-DIFF + DPM"
+  },
+  {
+   "id": "VCB-F3",
+   "kind": "circuit_breaker",
+   "name": "Outgoing feeder F3 VCB",
+   "part_of": "MVSB-1",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630,
+    "type": "VCB motorised"
+   }
+  },
+  {
+   "id": "CT-F3",
+   "kind": "ct",
+   "part_of": "MVSB-1",
+   "attributes": {
+    "ratio": "500/1A",
+    "cores": "5P20 15VA; CL0.5 15VA 500/5A"
+   }
+  },
+  {
+   "id": "REL-F3",
+   "kind": "relay",
+   "name": "OC/EF IDMTL + L-DIFF + DPM"
+  },
+  {
+   "id": "VCB-F4",
+   "kind": "circuit_breaker",
+   "name": "Outgoing feeder F4 VCB",
+   "part_of": "MVSB-1",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630,
+    "type": "VCB motorised"
+   }
+  },
+  {
+   "id": "CT-F4",
+   "kind": "ct",
+   "part_of": "MVSB-1",
+   "attributes": {
+    "ratio": "500/1A",
+    "cores": "5P20 15VA; CL0.5 15VA 500/5A"
+   }
+  },
+  {
+   "id": "REL-F4",
+   "kind": "relay",
+   "name": "OC/EF IDMTL + L-DIFF + DPM"
+  },
+  {
+   "id": "PONTOON-RMU",
+   "kind": "rmu",
+   "name": "Existing Pontoon Bridge RMU (off this sheet)",
+   "voltage_kv": 20,
+   "status": "existing"
+  },
+  {
+   "id": "RMU-1.1C",
+   "kind": "rmu",
+   "name": "RMU-1.1C ring main unit",
+   "voltage_kv": 20,
+   "attributes": {
+    "rating": "20kV 3P3W 630A 16kA/3s",
+    "modules": "2x V-breaker (loop in/out) + VFI transformer module"
+   }
+  },
+  {
+   "id": "RMU-1.1C-LI",
+   "kind": "circuit_breaker",
+   "part_of": "RMU-1.1C",
+   "name": "Loop-in V-breaker (VCB, off-load break switch)",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630
+   }
+  },
+  {
+   "id": "RMU-1.1C-LO",
+   "kind": "circuit_breaker",
+   "part_of": "RMU-1.1C",
+   "name": "Loop-out V-breaker",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630
+   }
+  },
+  {
+   "id": "RMU-1.1C-RBUS",
+   "kind": "busbar",
+   "part_of": "RMU-1.1C",
+   "voltage_kv": 20
+  },
+  {
+   "id": "RMU-1.1C-VFI",
+   "kind": "vfi",
+   "part_of": "RMU-1.1C",
+   "name": "Vacuum fault interrupter, transformer feeder",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630,
+    "fault": "16kA"
+   }
+  },
+  {
+   "id": "RMU-1.1C-CT",
+   "kind": "ct",
+   "part_of": "RMU-1.1C",
+   "attributes": {
+    "ratio": "100/1A",
+    "cores": "prot 15VA 5P10; metering 100/1A 5VA CL0.5"
+   }
+  },
+  {
+   "id": "RMU-1.1C-REL",
+   "kind": "relay",
+   "name": "SEL-751 feeder O/C&EF (+ SEL-787 transformer diff)"
+  },
+  {
+   "id": "XFMR-1.1C",
+   "kind": "transformer",
+   "name": "XFMR-1.1C distribution transformer",
+   "attributes": {
+    "rated_kva": 750,
+    "primary_kv": 20,
+    "secondary_kv": 0.4,
+    "vector_group": "Dyn11",
+    "impedance_pct": 6,
+    "cooling": "KNAN",
+    "system": "3P4W"
+   }
+  },
+  {
+   "id": "RMU-1.1A",
+   "kind": "rmu",
+   "name": "RMU-1.1A ring main unit",
+   "voltage_kv": 20,
+   "attributes": {
+    "rating": "20kV 3P3W 630A 16kA/3s",
+    "modules": "2x V-breaker (loop in/out) + VFI transformer module"
+   }
+  },
+  {
+   "id": "RMU-1.1A-LI",
+   "kind": "circuit_breaker",
+   "part_of": "RMU-1.1A",
+   "name": "Loop-in V-breaker (VCB, off-load break switch)",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630
+   }
+  },
+  {
+   "id": "RMU-1.1A-LO",
+   "kind": "circuit_breaker",
+   "part_of": "RMU-1.1A",
+   "name": "Loop-out V-breaker",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630
+   }
+  },
+  {
+   "id": "RMU-1.1A-RBUS",
+   "kind": "busbar",
+   "part_of": "RMU-1.1A",
+   "voltage_kv": 20
+  },
+  {
+   "id": "RMU-1.1A-VFI",
+   "kind": "vfi",
+   "part_of": "RMU-1.1A",
+   "name": "Vacuum fault interrupter, transformer feeder",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630,
+    "fault": "16kA"
+   }
+  },
+  {
+   "id": "RMU-1.1A-CT",
+   "kind": "ct",
+   "part_of": "RMU-1.1A",
+   "attributes": {
+    "ratio": "100/1A",
+    "cores": "prot 15VA 5P10; metering 100/1A 5VA CL0.5"
+   }
+  },
+  {
+   "id": "RMU-1.1A-REL",
+   "kind": "relay",
+   "name": "SEL-751 feeder O/C&EF (+ SEL-787 transformer diff)"
+  },
+  {
+   "id": "XFMR-1.1A",
+   "kind": "transformer",
+   "name": "XFMR-1.1A distribution transformer",
+   "attributes": {
+    "rated_kva": 750,
+    "primary_kv": 20,
+    "secondary_kv": 0.4,
+    "vector_group": "Dyn11",
+    "impedance_pct": 6,
+    "cooling": "KNAN",
+    "system": "3P4W"
+   }
+  },
+  {
+   "id": "RMU-1.1B",
+   "kind": "rmu",
+   "name": "RMU-1.1B ring main unit",
+   "voltage_kv": 20,
+   "attributes": {
+    "rating": "20kV 3P3W 630A 16kA/3s",
+    "modules": "2x V-breaker (loop in/out) + VFI transformer module"
+   }
+  },
+  {
+   "id": "RMU-1.1B-LI",
+   "kind": "circuit_breaker",
+   "part_of": "RMU-1.1B",
+   "name": "Loop-in V-breaker (VCB, off-load break switch)",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630
+   }
+  },
+  {
+   "id": "RMU-1.1B-LO",
+   "kind": "circuit_breaker",
+   "part_of": "RMU-1.1B",
+   "name": "Loop-out V-breaker",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630
+   }
+  },
+  {
+   "id": "RMU-1.1B-RBUS",
+   "kind": "busbar",
+   "part_of": "RMU-1.1B",
+   "voltage_kv": 20
+  },
+  {
+   "id": "RMU-1.1B-VFI",
+   "kind": "vfi",
+   "part_of": "RMU-1.1B",
+   "name": "Vacuum fault interrupter, transformer feeder",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630,
+    "fault": "16kA"
+   }
+  },
+  {
+   "id": "RMU-1.1B-CT",
+   "kind": "ct",
+   "part_of": "RMU-1.1B",
+   "attributes": {
+    "ratio": "100/1A",
+    "cores": "prot 15VA 5P10; metering 100/1A 5VA CL0.5"
+   }
+  },
+  {
+   "id": "RMU-1.1B-REL",
+   "kind": "relay",
+   "name": "SEL-751 feeder O/C&EF (+ SEL-787 transformer diff)"
+  },
+  {
+   "id": "XFMR-1.1B",
+   "kind": "transformer",
+   "name": "XFMR-1.1B distribution transformer",
+   "attributes": {
+    "rated_kva": 750,
+    "primary_kv": 20,
+    "secondary_kv": 0.4,
+    "vector_group": "Dyn11",
+    "impedance_pct": 6,
+    "cooling": "KNAN",
+    "system": "3P4W"
+   }
+  },
+  {
+   "id": "RMU-1.1MA",
+   "kind": "rmu",
+   "name": "RMU-1.1MA ring main unit",
+   "voltage_kv": 20,
+   "attributes": {
+    "rating": "20kV 3P3W 630A 16kA/3s",
+    "modules": "2x V-breaker (loop in/out) + VFI transformer module"
+   }
+  },
+  {
+   "id": "RMU-1.1MA-LI",
+   "kind": "circuit_breaker",
+   "part_of": "RMU-1.1MA",
+   "name": "Loop-in V-breaker (VCB, off-load break switch)",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630
+   }
+  },
+  {
+   "id": "RMU-1.1MA-LO",
+   "kind": "circuit_breaker",
+   "part_of": "RMU-1.1MA",
+   "name": "Loop-out V-breaker",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630
+   }
+  },
+  {
+   "id": "RMU-1.1MA-RBUS",
+   "kind": "busbar",
+   "part_of": "RMU-1.1MA",
+   "voltage_kv": 20
+  },
+  {
+   "id": "RMU-1.1MA-VFI",
+   "kind": "vfi",
+   "part_of": "RMU-1.1MA",
+   "name": "Vacuum fault interrupter, transformer feeder",
+   "normal_state": "closed",
+   "attributes": {
+    "rated_current_a": 630,
+    "fault": "16kA"
+   }
+  },
+  {
+   "id": "RMU-1.1MA-CT",
+   "kind": "ct",
+   "part_of": "RMU-1.1MA",
+   "attributes": {
+    "ratio": "100/1A",
+    "cores": "prot 15VA 5P10; metering 100/1A 5VA CL0.5"
+   }
+  },
+  {
+   "id": "RMU-1.1MA-REL",
+   "kind": "relay",
+   "name": "SEL-751 feeder O/C&EF (+ SEL-787 transformer diff)"
+  },
+  {
+   "id": "XFMR-TYP",
+   "kind": "transformer",
+   "name": "Typical transformer on RMU-1.1MA (typical detail)",
+   "attributes": {
+    "rated_kva": 2500,
+    "primary_kv": 20,
+    "secondary_kv": 0.4,
+    "vector_group": "Dyn11",
+    "impedance_pct": 6,
+    "cooling": "KNAN",
+    "system": "3P4W"
+   }
+  },
+  {
+   "id": "NOP-1",
+   "kind": "load_break_switch",
+   "name": "Open point of open-loop scheme (location inferred)",
+   "normal_state": "open",
+   "notes": "General note 5: open loop protection scheme reconfigures the open connection"
+  },
+  {
+   "id": "UPS-DC",
+   "kind": "ups",
+   "name": "UPS source (by GC) / 24 VDC battery 180 min + charge controller, RMU control supply",
+   "status": "aux",
+   "notes": "control supply only (24 VDC), not on the power path"
+  },
+  {
+   "id": "LOOP-SCHEME",
+   "kind": "relay",
+   "name": "Open-loop protection & control relays (SEL-787/751 comms, DNP3/BACnet)"
+  }
+ ],
+ "connections": [
+  {
+   "from": "PLN-A1",
+   "to": "INC-1",
+   "cable": "2x3C 300sqmm CU/XLPE/CTS/PVC/DSTA/PVC"
+  },
+  {
+   "from": "INC-1",
+   "to": "BUS-1A"
+  },
+  {
+   "from": "PLN-A2",
+   "to": "INC-2",
+   "cable": "2x3C 300sqmm CU/XLPE/CTS/PVC/DSTA/PVC"
+  },
+  {
+   "from": "INC-2",
+   "to": "BUS-1B"
+  },
+  {
+   "from": "BUS-1A",
+   "to": "BC-1"
+  },
+  {
+   "from": "BC-1",
+   "to": "BUS-1B"
+  },
+  {
+   "from": "BUS-1A",
+   "to": "VCB-F1"
+  },
+  {
+   "from": "BUS-1A",
+   "to": "VCB-F2"
+  },
+  {
+   "from": "BUS-1A",
+   "to": "VCB-F3"
+  },
+  {
+   "from": "BUS-1B",
+   "to": "VCB-F4"
+  },
+  {
+   "from": "VCB-F3",
+   "to": "PONTOON-RMU"
+  },
+  {
+   "from": "RMU-1.1C-LI",
+   "to": "RMU-1.1C-RBUS"
+  },
+  {
+   "from": "RMU-1.1C-RBUS",
+   "to": "RMU-1.1C-LO"
+  },
+  {
+   "from": "RMU-1.1C-RBUS",
+   "to": "RMU-1.1C-VFI"
+  },
+  {
+   "from": "RMU-1.1C-VFI",
+   "to": "XFMR-1.1C",
+   "cable": "3x1C 185sqmm CU/XLPE/CTS/EVC/DSTA/PVC"
+  },
+  {
+   "from": "RMU-1.1A-LI",
+   "to": "RMU-1.1A-RBUS"
+  },
+  {
+   "from": "RMU-1.1A-RBUS",
+   "to": "RMU-1.1A-LO"
+  },
+  {
+   "from": "RMU-1.1A-RBUS",
+   "to": "RMU-1.1A-VFI"
+  },
+  {
+   "from": "RMU-1.1A-VFI",
+   "to": "XFMR-1.1A",
+   "cable": "3x1C 185sqmm CU/XLPE/CTS/EVC/DSTA/PVC"
+  },
+  {
+   "from": "RMU-1.1B-LI",
+   "to": "RMU-1.1B-RBUS"
+  },
+  {
+   "from": "RMU-1.1B-RBUS",
+   "to": "RMU-1.1B-LO"
+  },
+  {
+   "from": "RMU-1.1B-RBUS",
+   "to": "RMU-1.1B-VFI"
+  },
+  {
+   "from": "RMU-1.1B-VFI",
+   "to": "XFMR-1.1B",
+   "cable": "3x1C 185sqmm CU/XLPE/CTS/EVC/DSTA/PVC"
+  },
+  {
+   "from": "RMU-1.1MA-LI",
+   "to": "RMU-1.1MA-RBUS"
+  },
+  {
+   "from": "RMU-1.1MA-RBUS",
+   "to": "RMU-1.1MA-LO"
+  },
+  {
+   "from": "RMU-1.1MA-RBUS",
+   "to": "RMU-1.1MA-VFI"
+  },
+  {
+   "from": "RMU-1.1MA-VFI",
+   "to": "XFMR-TYP",
+   "cable": "3x1C 185sqmm CU/XLPE/CTS/EVC/DSTA/PVC"
+  },
+  {
+   "from": "VCB-F1",
+   "to": "RMU-1.1C-LI",
+   "cable": "3C x 300sqmm CU/XLPE/CTS/EVC/DSTA/PVC"
+  },
+  {
+   "from": "RMU-1.1C-LO",
+   "to": "RMU-1.1A-LI",
+   "cable": "3C x 300sqmm"
+  },
+  {
+   "from": "VCB-F2",
+   "to": "RMU-1.1A-LI",
+   "cable": "3C x 300sqmm",
+   "notes": "second feed into loop; topology inferred"
+  },
+  {
+   "from": "RMU-1.1A-LO",
+   "to": "RMU-1.1MA-LI",
+   "cable": "3C x 300sqmm"
+  },
+  {
+   "from": "RMU-1.1MA-LO",
+   "to": "NOP-1",
+   "cable": "3C x 300sqmm"
+  },
+  {
+   "from": "NOP-1",
+   "to": "RMU-1.1B-LO",
+   "cable": "3C x 300sqmm"
+  },
+  {
+   "from": "VCB-F4",
+   "to": "RMU-1.1B-LI",
+   "cable": "3C x 300sqmm"
+  }
+ ],
+ "protection": [
+  {
+   "relay": "REL-INC-1",
+   "inputs": [
+    "CT-INC-1",
+    "VT-INC-1"
+   ],
+   "trips": [
+    "INC-1"
+   ],
+   "functions": [
+    "50/51",
+    "50N/51N",
+    "87L"
+   ]
+  },
+  {
+   "relay": "REL-INC-2",
+   "inputs": [
+    "CT-INC-2",
+    "VT-INC-2"
+   ],
+   "trips": [
+    "INC-2"
+   ],
+   "functions": [
+    "50/51",
+    "50N/51N",
+    "87L"
+   ]
+  },
+  {
+   "relay": "REL-BC",
+   "inputs": [],
+   "trips": [
+    "BC-1"
+   ],
+   "functions": [
+    "50/51",
+    "87L"
+   ]
+  },
+  {
+   "relay": "REL-F1",
+   "inputs": [
+    "CT-F1"
+   ],
+   "trips": [
+    "VCB-F1"
+   ],
+   "functions": [
+    "50/51",
+    "50N/51N",
+    "87L"
+   ]
+  },
+  {
+   "relay": "REL-F2",
+   "inputs": [
+    "CT-F2"
+   ],
+   "trips": [
+    "VCB-F2"
+   ],
+   "functions": [
+    "50/51",
+    "50N/51N",
+    "87L"
+   ]
+  },
+  {
+   "relay": "REL-F3",
+   "inputs": [
+    "CT-F3"
+   ],
+   "trips": [
+    "VCB-F3"
+   ],
+   "functions": [
+    "50/51",
+    "50N/51N",
+    "87L"
+   ]
+  },
+  {
+   "relay": "REL-F4",
+   "inputs": [
+    "CT-F4"
+   ],
+   "trips": [
+    "VCB-F4"
+   ],
+   "functions": [
+    "50/51",
+    "50N/51N",
+    "87L"
+   ]
+  },
+  {
+   "relay": "RMU-1.1C-REL",
+   "inputs": [
+    "RMU-1.1C-CT"
+   ],
+   "trips": [
+    "RMU-1.1C-VFI"
+   ],
+   "functions": [
+    "50/51",
+    "50N/51N",
+    "87T",
+    "74"
+   ]
+  },
+  {
+   "relay": "RMU-1.1A-REL",
+   "inputs": [
+    "RMU-1.1A-CT"
+   ],
+   "trips": [
+    "RMU-1.1A-VFI"
+   ],
+   "functions": [
+    "50/51",
+    "50N/51N",
+    "87T",
+    "74"
+   ]
+  },
+  {
+   "relay": "RMU-1.1B-REL",
+   "inputs": [
+    "RMU-1.1B-CT"
+   ],
+   "trips": [
+    "RMU-1.1B-VFI"
+   ],
+   "functions": [
+    "50/51",
+    "50N/51N",
+    "87T",
+    "74"
+   ]
+  },
+  {
+   "relay": "RMU-1.1MA-REL",
+   "inputs": [
+    "RMU-1.1MA-CT"
+   ],
+   "trips": [
+    "RMU-1.1MA-VFI"
+   ],
+   "functions": [
+    "50/51",
+    "50N/51N",
+    "87T",
+    "74"
+   ]
+  },
+  {
+   "relay": "LOOP-SCHEME",
+   "inputs": [],
+   "trips": [
+    "RMU-1.1C-LI",
+    "RMU-1.1C-LO",
+    "RMU-1.1A-LI",
+    "RMU-1.1A-LO",
+    "RMU-1.1B-LI",
+    "RMU-1.1B-LO",
+    "RMU-1.1MA-LI",
+    "RMU-1.1MA-LO"
+   ],
+   "functions": [
+    "open-loop protection & reconfiguration (general note 5)"
+   ]
+  }
+ ],
+ "interlocks": [
+  {
+   "between": [
+    "INC-1",
+    "INC-2"
+   ],
+   "type": "mechanical+electrical",
+   "rule": "no parallel of two utility incomers"
+  },
+  {
+   "between": [
+    "INC-1",
+    "BC-1"
+   ],
+   "type": "mechanical+electrical",
+   "rule": "no parallel: incomers and bus coupler 2-out-of-3"
+  }
+ ],
+ "off_page": [
+  {
+   "name": "TO EXISTING PONTOON BRIDGE RMU",
+   "other_drawing": null
+  },
+  {
+   "name": "EPMS one-line",
+   "other_drawing": "CGK063-DSCO-ZZ-ZZ-DR-E-7302"
+  },
+  {
+   "name": "TO MV-1A / MV-1B",
+   "other_drawing": null
+  }
+ ],
+ "unreadable": [
+  "Right half of MV switchboard (second section feeders) only partly read; feeder count on BUS-1B may be more than 1",
+  "Exact loop topology between RMUs (which loop-out goes to which loop-in) inferred from cyan cable routing; confirm with designer",
+  "RMU-1.1MA red-clouded revision area"
+ ],
+ "tiles_reviewed": []
+}

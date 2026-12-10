@@ -1,0 +1,13 @@
+{
+  "name": "probo-stack",
+  "version": "0.3.0",
+  "author": "Probo Nogoya",
+  "description": "Core operating system: router, intent clarification, task backlog, skill evaluation, work documentation",
+  "skills": [
+    "probo-mode",
+    "in-your-own-words",
+    "backlog-md",
+    "eval-playbook",
+    "work-documentation"
+  ]
+}
