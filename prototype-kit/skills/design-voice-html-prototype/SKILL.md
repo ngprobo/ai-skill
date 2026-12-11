@@ -96,6 +96,15 @@ Agent tidak bisa melihat hasil render. Selalu minta screenshot user untuk bagian
 - **Validate**: File ada di folder lokal
 - **On failure**: Git di sandbox sering gagal (Xcode CLT) — berikan perintah untuk dijalankan user di Terminal
 
+## Intelligent UI Cards (opsional, untuk prototipe yang punya asisten/agen)
+Diadaptasi dari ide "Intelligent UI" om-hui: asisten membalas dengan **kartu yang bisa diklik, diisi, dan diseret**, tidak hanya dengan teks. Pakai pola ini kalau prototipe punya chat/asisten/cockpit, misalnya ASSIST, Flash Merek ("cek merek"), atau scorecard. Detail dan kode: `references/intelligent-ui-cards.md`.
+- **Satu skema kartu**: `{type, title, data, actions}`. Renderer `renderCard(card)` dipilih per `type`, jadi asisten simulasi cukup mengembalikan JSON.
+- **6 tipe inti**: `timeline` (milestone bisa diseret), `form` (isi + validasi, lalu kirim balik sebagai pesan), `compare` (2–4 opsi side by side, pilih satu), `estimate` (rincian biaya dengan slider asumsi, total live), `checklist` (centang dan progres), `approve` (Setujui / Ubah / Tolak sebelum aksi keluar).
+- **Aksi kartu = pesan baru** ke thread (`{action, card_id, payload}`), sehingga riwayat percakapan tetap satu sumber kebenaran.
+- **Status agen** di header: Working / Needs you / Done. Kartu `approve` otomatis memberi status Needs you.
+- **Aturan**: dispatch berbasis indeks (`_actions[idx]`), tanpa data asli, semua angka berlabel "simulasi", dan aksi keluar (kirim email, tulis Procore) selalu lewat kartu `approve` (draft-not-send).
+- **Kapan tidak dipakai**: landing page atau alur form biasa tanpa asisten.
+
 ## Output
 - index.html single-file interaktif (mobile + web), dibuka di tab session, dengan link qw-file://
 - Snapshot versi di `agent_files/{proyek}/v{N}_.../`

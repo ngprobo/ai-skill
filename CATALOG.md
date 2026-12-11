@@ -256,7 +256,7 @@ _Career: A to Z work contributions, development plan evidence and 1:1 prep_
 _Design-voice HTML prototypes and feature maps_
 
 ### design-voice-html-prototype
-- **What:** Design voice → single-file interactive HTML prototype (mobile-first + web).
+- **What:** Design voice → single-file interactive HTML prototype (mobile-first + web); optional Intelligent UI cards (timeline, form, compare, estimate, checklist, approve) for assistant-style prototypes.
 - **When to use:** New app/business ideas, iterations.
 - **Say:** "buat prototipe html"
 - **Output:** HTML prototype
