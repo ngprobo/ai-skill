@@ -1,6 +1,6 @@
 # Skill catalog — what each skill does and when to use it
 
-Updated 2026-12-10 · 35 own skills in 11 plugins. Ask Quick with the trigger phrase, or start with `probo-mode …` and let it route.
+Updated 2026-12-10 · 36 own skills in 11 plugins. Ask Quick with the trigger phrase, or start with `probo-mode …` and let it route.
 
 
 ## probo-stack
@@ -197,6 +197,14 @@ _Explainers, explainer videos and recorded demos_
 - **Say:** "motion explainer", "explainer 60 detik"
 - **Output:** MP4
 - **Path:** `presentation-kit/skills/explainer-video-hyperframes/SKILL.md`
+
+### recordly-demo
+- **What:** Shot list, safe-screen checklist, recording guide, edit recipe (auto-zoom, trims, speed, annotations, webcam bubble, styled frame) and export check for Recordly. The agent plans and checks; you record in the app.
+- **When to use:** Short screen demos (60–120 s) of a prototype, Quick skill, dashboard or tool, without slides; GIFs for README/Slack.
+- **Say:** "rekam demo recordly", "screen recording", "demo video cepat", "GIF demo"
+- **Output:** demo-plan.md, .recordly project, checked MP4/GIF
+- **Path:** `presentation-kit/skills/recordly-demo/SKILL.md`
+- **License note:** Recordly is AGPLv3 — use the app; do not bundle or ship modified code.
 
 ### recorded-demo-video
 - **What:** Recorded demo with PresentationKit: plan → script → slides → record → final, own voice or AI voice.

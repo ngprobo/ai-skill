@@ -2,7 +2,7 @@
 
 Repo: https://github.com/ngprobo/ai-skill · local: `~/Downloads/quick-plugins` · v0.3 · updated 2026-12-10
 
-**35 own skills in 11 plugins + 3 third-party skills.** Each plugin folder has `.quick-plugin/plugin.json` and `skills/<skill>/SKILL.md` (+ `scripts/`, `references/`, `formats/`), layout after [cursor/plugins](https://github.com/cursor/plugins).
+**36 own skills in 11 plugins + 3 third-party skills.** Each plugin folder has `.quick-plugin/plugin.json` and `skills/<skill>/SKILL.md` (+ `scripts/`, `references/`, `formats/`), layout after [cursor/plugins](https://github.com/cursor/plugins).
 Full descriptions: **[CATALOG.md](CATALOG.md)** (what · when · say · output per skill).
 
 > ⚠️ Keep this repo **PRIVATE**: skills contain internal CPI process, CGK site codes, a Procore company ID and aliases.
@@ -50,6 +50,7 @@ backlog-md ◀────────┤ big work → tasks with spec → plan 
 | presentation-kit | **video-explainer-router** | Picks Motion, Illustrated or 3D style for a ~1-minute explainer video, then runs it with media, voiceover and captions. | When you want an explainer video and the style is not chosen yet. | "buat video explainer", "video penjelasan" |
 | presentation-kit | **explainer-video-html-tts** | Narrated 1080p explainer the HTML way: manuscript → local TTS (Kokoro) → seekable HTML scenes → MP4 (from eisbaw/mped-skills). | Longer narrated concept videos. | "buat explainer video", "video animasi konsep" |
 | presentation-kit | **explainer-video-hyperframes** | ~60 s motion/illustrated explainer (16:9 or 9:16) with Kokoro narration, word captions, BGM/SFX, rendered in HyperFrames (from philipkang-io). | Short reels/shorts or architecture-flow explainers. | "motion explainer", "explainer 60 detik" |
+| presentation-kit | **recordly-demo** 🆕 | Plan, record and polish a screen demo with Recordly (auto-zoom, cursor polish, styled frame, MP4/GIF); agent plans and checks, you record. | Quick demo of a prototype, skill or tool without slides. | "rekam demo recordly", "screen recording", "GIF demo" |
 | presentation-kit | **recorded-demo-video** | Recorded demo with PresentationKit: plan → script → slides → record → final, own voice or AI voice. | Launch reviews, feature demos, narrated walkthroughs. | "buat recorded demo", "demo video" |
 | career-stack | **work-contribution-drafting** 🆕 | Draft A to Z Work Contributions from your own evidence (email, meetings, Slack, Procore, Kingpin, CPI-Kiro), framed at your level, per 'What Good Looks Like' v2.0.0. | Before talent review / promotion; self-review. | "draft work contribution", "A to Z contribution" |
 | career-stack | **development-tracker-update** | Development plan & progress tracker from evidence (email, meetings, Slack, Procore, MCM) + 1:1 summary for the manager. | Before 1:1 with Ade; weekly development progress. | "update development tracker", "siapkan 1:1" |
@@ -77,7 +78,7 @@ Engineering outputs are machine-extracted **drafts**: FRE/FE review before desig
 | `third_party/pid-to-kg/` | ScottDuncanAI/PID-to-Knowledge-Graph | MIT (DEXPI files CC BY 4.0) |
 | `third_party/mattpocock-skills/` | mattpocock/skills (wayfinder, setup-matt-pocock-skills) | see upstream |
 
-Adapted ideas (no code copied): MrLesk/Backlog.md (task format, review checkpoints), cursor/plugins pstack (router + principles), synergycodes/ng-diagram-single-line-diagram (IEC 60617 vocabulary). Video skills adapted from eisbaw/mped-skills and philipkang-io/explainer-video; blueprint from intincrab/blueprint (MIT) — check each upstream license before making this repo public.
+Adapted ideas (no code copied): MrLesk/Backlog.md (task format, review checkpoints), cursor/plugins pstack (router + principles), synergycodes/ng-diagram-single-line-diagram (IEC 60617 vocabulary). Recordly (webadderallorg/Recordly, **AGPLv3**) is used as an external app only — not bundled. Video skills adapted from eisbaw/mped-skills and philipkang-io/explainer-video; blueprint from intincrab/blueprint (MIT) — check each upstream license before making this repo public.
 
 ## Related
 `~/Downloads/pmstack` — public-safe PM principles, end-to-end workflow, Rhythm of Business, delivery assurance.
@@ -91,6 +92,6 @@ cd ~/Downloads/quick-plugins
 git init && git branch -M main            # first time only
 git remote add origin https://github.com/ngprobo/ai-skill.git   # or: git remote set-url origin …
 git add .
-git commit -m "ai-skill v0.4: 35 skills in 11 plugins + catalog"
+git commit -m "ai-skill v0.4: 36 skills in 11 plugins + catalog"
 git push -u origin main
 ```

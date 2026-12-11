@@ -8,6 +8,7 @@
     "video-explainer-router",
     "explainer-video-html-tts",
     "explainer-video-hyperframes",
-    "recorded-demo-video"
+    "recorded-demo-video",
+    "recordly-demo"
   ]
 }
