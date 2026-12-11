@@ -76,6 +76,11 @@ Sumber lengkap: `~/Downloads/pmstack/principles/`.
 | P&ID, skematik, digitalkan drawing, upstream/downstream, control loop, system description dari PID, deskripsi proses, sequence of operation | P&ID / SLD → Knowledge Graph |
 | SLD, single line, one-line, breaker/trafo/RMU, normally open point, system description dari SLD | SLD → Knowledge Graph & System Description |
 | 1:1 Ade, development plan | development-tracker-update |
+| work contribution, A to Z contribution, self-review, bahan performance review | Work Contribution Drafting |
+| rekam layar, screen recording, demo cepat, GIF demo, Recordly | Recordly Demo (tanpa slide) · dengan slide+narasi → Recorded Demo Video |
+| animasi ilustrasi, motion poem, visual metaphor, ilustrasi bergerak | Generative Illustration |
+| animasikan data, chart bergerak, bar chart race, count-up, infografis animasi, KPI video | Data Animation |
+| ilustrasikan buku, ilustrasi naskah, karakter konsisten, ilustrasi buku anak | Book Illustration |
 | prototipe, app, mockup | Design Voice → HTML Prototype + Feature Map |
 | uji/eval skill | Eval Playbook |
 | backlog, buat task, pecah jadi task, board, kanban, apa yang ready, kerjakan <ID> | Backlog (3 checkpoint spec → plan → result) |

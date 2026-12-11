@@ -1,10 +1,10 @@
 {
   "name": "career-stack",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": "Probo Nogoya",
-  "description": "Development plan evidence and 1:1 prep",
+  "description": "Career: A to Z work contributions, development plan evidence and 1:1 prep",
   "skills": [
-    "development-tracker-update",
-    "work-contribution-drafting"
+    "work-contribution-drafting",
+    "development-tracker-update"
   ]
 }

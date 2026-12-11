@@ -1,14 +1,17 @@
 {
   "name": "presentation-kit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": "Probo Nogoya",
-  "description": "Explainers, explainer videos and recorded demos",
+  "description": "Visual storytelling: explainers, explainer videos, recorded/screen demos, data animation, generative and book illustration",
   "skills": [
     "blueprint-explainer",
     "video-explainer-router",
     "explainer-video-html-tts",
     "explainer-video-hyperframes",
     "recorded-demo-video",
-    "recordly-demo"
+    "recordly-demo",
+    "generative-illustration",
+    "data-animation",
+    "book-illustration"
   ]
 }
